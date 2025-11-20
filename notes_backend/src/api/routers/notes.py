@@ -83,14 +83,15 @@ def update_note(note_id: UUID, payload: NoteUpdate, svc: NotesService = Depends(
 @router.delete(
     "/{note_id}",
     status_code=status.HTTP_204_NO_CONTENT,
+    response_model=None,  # Explicitly specify no response body for 204
     summary="Delete a note",
     description="Delete a note by its UUID.",
     responses={
-        204: {"description": "Note deleted"},
+        204: {"description": "Note deleted (no content)"},
         404: {"description": "Note not found"},
     },
 )
 def delete_note(note_id: UUID, svc: NotesService = Depends(get_service)) -> None:
-    """Delete a note by ID. Returns 204 if deletion succeeds."""
+    """Delete a note by ID. Returns 204 if deletion succeeds. No response body returned."""
     svc.delete_note(note_id)
-    return None
+    # Intentionally return no content for 204
