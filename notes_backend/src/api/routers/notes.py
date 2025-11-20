@@ -10,10 +10,13 @@ from ..services.notes_service import NotesService
 
 router = APIRouter(prefix="/notes", tags=["Notes"])
 
+# Create a module-level singleton service so the in-memory repository persists across requests.
+_service_singleton = NotesService()
+
 
 def get_service() -> NotesService:
-    """Dependency provider for NotesService. In real deployments, could be wired to databases."""
-    return NotesService()
+    """Dependency provider for NotesService. Returns a process-wide singleton for in-memory persistence."""
+    return _service_singleton
 
 
 @router.post(
