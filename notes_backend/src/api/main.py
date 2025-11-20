@@ -44,7 +44,11 @@ app.add_middleware(
     description="Return service health status.",
 )
 def health_check() -> HealthResponse:
-    """Health probe to indicate the service is up."""
+    """Health probe to indicate the service is up and responsive.
+
+    Returns:
+        HealthResponse: Object with a simple status field, typically {"status": "ok"}.
+    """
     return HealthResponse(status="ok")
 
 
